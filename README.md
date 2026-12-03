@@ -36,6 +36,8 @@ Unofficial open-source Telink TLSR8258 firmware patches for the **8BitDo Ultimat
   - **Rear paddles mapped to GL / GR** (Nintendo Pro Controller 2 grip buttons)
   - **Square (Map) button mapped to Capture** (screenshots / video clips on Switch 2)
   - **Battery level reporting** and stock front profile LED behavior
+- **Home Ring low-brightness mode (`switch1` build):**
+  - Switches the white Home Ring LED from full-on GPIO output to ~1% brightness PWM (`PWM5` on `PB5`, transport-independent across BT, 2.4G, and USB)
 - **Wired USB Nintendo Switch modes (details under **Wired USB** below):**
   - **Switch 2 build:** wired **Pro Controller 2** (`057e:2069`) with pairing over the cable, HD rumble and 6-axis motion; the wired bond carries over to Bluetooth
   - **Switch 1 build:** wired **Switch 1 Pro Controller** (`057e:2009`) with rumble and 6-axis IMU, verified on an original Switch and a Switch 2
@@ -178,6 +180,7 @@ for xbox in "-DELITE_SERIES" "-DELITE_SERIES -DELITE_MODERN"; do
       patches/u2w/elite.c patches/u2w/test_elite_xbox.c -o /tmp/test_elite_xbox && /tmp/test_elite_xbox
 done
 python3 patches/u2w/test_csa2.py
+python3 patches/u2w/test_home_ring.py
 
 # Build a patched image (Xbox Elite 0b05 identity by default; add --xbox-series for Series X|S or --xbox-modern for Elite 0b22)
 python3 patches/u2w/build.py --base backups/u2w-stock-v1.10.image.bin --variant switch2
